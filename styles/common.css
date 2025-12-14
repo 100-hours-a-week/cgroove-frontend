@@ -1,0 +1,370 @@
+/* ========================================
+   폰트 Import
+======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
+
+@font-face {
+  font-family: 'KoreaInstituteOfMachineryAndMaterials';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/KIMM_Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KoreaInstituteOfMachineryAndMaterials';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2212@1.0/KIMM_Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ========================================
+   폰트 클래스
+======================================== */
+.bagel-fat-one-regular {
+  font-family: "Bagel Fat One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.kimm-light {
+  font-family: 'KoreaInstituteOfMachineryAndMaterials', sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.kimm-bold {
+  font-family: 'KoreaInstituteOfMachineryAndMaterials', sans-serif;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+/* ========================================
+   리셋 & 기본 설정
+======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* [수정] body 폰트 설정 강화 */
+body {
+  font-family: 'KoreaInstituteOfMachineryAndMaterials', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #FAFAFA;
+  color: #333;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* [추가] 폼 요소 폰트 상속 강제 (가장 중요!) */
+button,
+input,
+select,
+textarea {
+  font-family: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* 일반 버튼만 상속 (위에서 이미 강제했지만 유지) */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  font-family: inherit;
+}
+
+/* 화살표/아이콘 버튼은 제외 (시스템 폰트 사용) */
+.header-back,
+.slider-arrow,
+.image-delete-btn,
+.btn-remove-image,
+.empty-state-icon { /* 이모지 아이콘용 추가 */
+  font-family: -apple-system, system-ui, sans-serif !important;
+}
+
+.filter-tab,
+.type-tab,
+.sort-btn{
+  font-family: inherit;
+}
+
+.image-select-btn{
+  font-family: inherit;
+}
+
+.stat-item{
+  font-family: inherit;
+}
+
+/* ========================================
+   헤더 (모든 페이지 공통)
+======================================== */
+.header {
+  background: white;
+  border-bottom: 1px solid #E0E0E0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.nav {
+  display: flex;
+  gap: 60px;
+}
+
+.nav-link {
+  font-size: 18px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s;
+  align-content: center;
+}
+
+.nav-link:hover {
+  color: #1A1A1A;
+}
+
+.nav-link.active {
+  color: #1A1A1A;
+  font-weight: 600;
+}
+
+.header-back {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 4px 12px;
+  color: #333;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.header-back:hover {
+  color: #1A1A1A;
+}
+
+.header-spacer {
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.header-profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid #E0E0E0;
+}
+
+.header-profile img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #F5F5F5;
+  cursor: pointer;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  left: 0px;
+  background: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  min-width: 150px;
+  display: none;
+}
+
+.dropdown-menu.active {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #F0F0F0;
+  font-size: 14px;
+  color: #333;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background: #FAFAFA;
+}
+
+/* ========================================
+   레이아웃
+======================================== */
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   버튼
+======================================== */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-primary {
+  background: #1A1A1A;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: white;
+  color: #666;
+  border: 1px solid #E0E0E0;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #FAFAFA;
+}
+
+.btn-danger {
+  background: #D32F2F;
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #B71C1C;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 14px;
+  width: auto;
+}
+
+/* ========================================
+   로딩
+======================================== */
+#globalLoading {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+#globalLoading.active {
+  display: flex;
+}
+
+.loading-spinner {
+  text-align: center;
+}
+
+.loading-spinner .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #F0F0F0;
+  border-top: 3px solid #1A1A1A;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-spinner .loading-text {
+  margin-top: 16px;
+  color: #666;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   반응형
+======================================== */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 20px;
+  }
+  
+  .nav {
+    gap: 30px;
+  }
+  
+  .nav-link {
+    font-size: 16px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+  }
+}

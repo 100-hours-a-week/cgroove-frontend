@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 - C.Groove</title>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/forms.css">
+  <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body>
+  <div id="globalLoading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <div class="loading-text">로딩 중...</div>
+    </div>
+  </div>
+  
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1 class="auth-title">로그인</h1>
+      
+      <form id="loginForm" class="auth-form">
+        <!-- 이메일 -->
+        <div class="form-group">
+          <label class="form-label required">이메일</label>
+          <input 
+            type="email" 
+            class="form-input" 
+            placeholder="이메일을 입력하세요"
+            id="emailInput"
+            required
+          >
+          <span class="helper-text"></span>
+        </div>
+        <!-- 비밀번호 -->
+        <div class="form-group">
+          <label class="form-label required">비밀번호</label>
+          <input 
+            type="password" 
+            class="form-input" 
+            placeholder="비밀번호를 입력하세요"
+            id="passwordInput"
+            required
+          >
+          <span class="helper-text"></span>
+        </div>
+        <!-- 로그인 버튼 -->
+        <button type="submit" class="btn btn-primary">로그인</button>
+      </form>
+      <!-- 회원가입 이동 -->
+      <div class="auth-footer">
+        <a href="signup.html" class="form-link">회원가입</a>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="scripts/auth/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게시글 목록 - C.Groove</title>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/post.css">
+</head>
+<body>
+  <div id="globalLoading">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <div class="loading-text">로딩 중...</div>
+    </div>
+  </div>
+  
+  <div class="page-container">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-container">
+        <h1 class="logo bagel-fat-one-regular" id="logoBtn">C.Groove</h1>
+        <nav class="nav">
+          <a href="genre.html" class="nav-link kimm-light">장르</a>
+          <a href="club_list.html" class="nav-link kimm-light">동아리</a>
+          <a href="post_list.html" class="nav-link kimm-light active">게시판</a>
+          <a href="calendar.html" class="nav-link kimm-light">달력</a>
+          <div class="header-profile" id="profileMenu">
+            <span class="profile-avatar"></span>
+            <div class="dropdown-menu" id="dropdownMenu">
+              <div class="dropdown-item" data-nav="profile_edit.html">회원정보수정</div>
+              <div class="dropdown-item" data-nav="password_edit.html">비밀번호수정</div>
+              <div class="dropdown-item" data-action="logout">로그아웃</div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    
+    <!-- 메인 컨텐츠 -->
+    <main class="posts-main">
+      <!-- 히어로 섹션 -->
+      <section class="posts-hero">
+        <div class="hero-content">
+          <h2 class="hero-title">안녕하세요,</h2>
+          <h2 class="hero-subtitle" id="heroSubtitle">
+            C.Groove <span class="highlight">게시판</span>입니다.
+          </h2>
+          
+          <!-- 동아리 필터 -->
+          <div class="hero-filter">
+            <label class="filter-label">동아리</label>
+            <div class="custom-select" data-target="clubFilter">
+              <button type="button" class="custom-select-trigger">전체</button>
+              <div class="custom-select-menu"></div>
+            </div>
+            <select id="clubFilter" style="display: none;">
+              <option value="all">전체</option>
+            </select>
+          </div>
+          
+          <!-- 액션 버튼 -->
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="createPostBtn">
+              게시글 작성
+            </button>
+            <button class="btn btn-secondary" id="createEventBtn">
+              행사 등록
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 필터 섹션 -->
+      <div class="filter-section">
+        <div class="filter-container">
+          <!-- 타입 필터 -->
+          <div class="type-tabs">
+            <button class="type-tab active" data-filter="all">전체</button>
+            <button class="type-tab" data-filter="post">포스트</button>
+            <button class="type-tab" data-filter="event">행사</button>
+          </div>
+
+          <!-- 정렬 -->
+          <div class="sort-options">
+            <button class="sort-btn active" data-sort="latest">최신순</button>
+            <button class="sort-btn" data-sort="popular">인기순</button>
+            <button class="sort-btn" data-sort="views">조회순</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 게시글 목록 -->
+      <section class="posts-section">
+        <div class="posts-container">
+          <div class="posts-list" id="postsContainer">
+            <!-- JS로 동적 렌더링 -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script type="module" src="scripts/pages/post.js"></script>
+</body>
+</html>

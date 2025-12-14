@@ -1,0 +1,767 @@
+/* ========================================
+   게시글 목록 - C.Groove 스타일
+======================================== */
+
+.posts-main {
+  background: #FAFAFA;
+  min-height: calc(100vh - 80px);
+}
+
+/* ========================================
+   히어로 섹션
+======================================== */
+
+.posts-hero {
+  background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);
+  border-bottom: 2px solid #E0E0E0;
+  padding: 60px 40px;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 24px;
+  font-weight: 300;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: 42px;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 40px;
+  transition: all 0.3s;
+}
+
+.highlight {
+  color: #1A1A1A;
+}
+
+/* 동아리 필터 */
+.hero-filter {
+  max-width: 400px;
+  margin-bottom: 32px;
+}
+
+.filter-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+/* 액션 버튼 */
+.hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-actions .btn {
+  width: auto;
+  margin: 0;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ========================================
+   커스텀 셀렉트
+======================================== */
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  background: white;
+  font-size: 15px;
+  font-family: inherit;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  position: relative;
+}
+
+.custom-select-trigger::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 5px 0 5px;
+  border-style: solid;
+  border-color: #666 transparent transparent transparent;
+  transition: all 0.2s;
+}
+
+.custom-select.open .custom-select-trigger {
+  border-color: #1A1A1A;
+  background: #FAFAFA;
+}
+
+.custom-select.open .custom-select-trigger::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.custom-select-trigger:hover {
+  border-color: #999;
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+}
+
+.custom-select.open .custom-select-menu {
+  display: block;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-select-option {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.custom-select-option:hover {
+  background: #F5F5F5;
+}
+
+.custom-select-option.is-selected {
+  background: #1A1A1A;
+  color: white;
+  font-weight: 600;
+}
+
+/* ========================================
+   필터 섹션
+======================================== */
+
+.filter-section {
+  background: white;
+  border-bottom: 1px solid #E0E0E0;
+  padding: 30px 40px;
+  position: sticky;
+  top: 80px;
+  z-index: 50;
+}
+
+.filter-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 타입 탭 - 동아리 스타일 */
+.type-tabs {
+  display: flex;
+  gap: 16px;
+}
+
+.type-tab {
+  padding: 10px 24px;
+  background: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  font-size: 15px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.type-tab:hover {
+  border-color: #333;
+  color: #333;
+}
+
+.type-tab.active {
+  background: #1A1A1A;
+  color: white;
+  border-color: #1A1A1A;
+}
+
+/* 정렬 옵션 - 동아리 스타일 */
+.sort-options {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-btn {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sort-btn:hover {
+  border-color: #333;
+  color: #333;
+}
+
+.sort-btn.active {
+  background: #F5F5F5;
+  color: #1A1A1A;
+  border-color: #333;
+}
+
+/* ========================================
+   게시글 목록
+======================================== */
+
+.posts-section {
+  padding: 60px 40px;
+}
+
+.posts-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 게시글 카드 */
+.post-card {
+  background: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.post-card:hover {
+  border-color: #1A1A1A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* 타입 뱃지 */
+.post-type-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.post-type-badge.notice {
+  background: #1A1A1A;
+  color: white;
+}
+
+.post-type-badge.event {
+  background: #333;
+  color: white;
+}
+
+/* 이미지 */
+.post-image {
+  width: 200px;
+  height: 200px;
+  background: #F5F5F5;
+  border-radius: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg, #FAFAFA 0%, #E0E0E0 100%);
+}
+
+/* 구분선 */
+.post-divider {
+  width: 1px;
+  height: 160px;
+  background: #E0E0E0;
+  flex-shrink: 0;
+}
+
+/* 컨텐츠 */
+.post-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.post-excerpt {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.post-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #E0E0E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.post-stats {
+  display: flex;
+  gap: 15px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #999;
+}
+
+.right {
+  margin-right: 6px;
+}
+
+.post-date {
+  font-size: 13px;
+  color: #999;
+  margin-left: auto;
+}
+
+/* 화살표 */
+.post-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.post-card:hover .post-arrow {
+  background: #1A1A1A;
+}
+
+.post-arrow-icon {
+  font-size: 20px;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.post-card:hover .post-arrow-icon {
+  color: white;
+  transform: rotate(-45deg);
+}
+
+/* 빈 상태 */
+.empty-state {
+  text-align: center;
+  padding: 100px 20px;
+  color: #999;
+}
+
+.empty-state-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.empty-state-text {
+  font-size: 18px;
+}
+
+/* ========================================
+   이미지 업로드 (작성 페이지용)
+======================================== */
+
+.image-preview-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.image-preview-container:empty {
+  display: none;
+}
+
+.image-preview-item {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid #E0E0E0;
+}
+
+.image-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(26, 26, 26, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.image-delete-btn:hover {
+  background: #D32F2F;
+}
+
+.image-select-wrapper {
+  margin-top: 12px;
+}
+
+.image-select-btn {
+  padding: 12px 24px;
+  border: 1px solid #333;
+  border-radius: 0;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.image-select-btn:hover {
+  background: #1A1A1A;
+  color: white;
+}
+
+/* ========================================
+   공개 범위 (작성 페이지용)
+======================================== */
+
+.scope-options {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.scope-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid #E0E0E0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.scope-option:hover {
+  border-color: #333;
+}
+
+.scope-option input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.scope-option input[type="radio"]:checked + span {
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.scope-option:has(input[type="radio"]:checked) {
+  border-color: #1A1A1A;
+  background: #FAFAFA;
+}
+
+/* 작성자 프로필 이미지 */
+.author-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 좋아요 버튼 */
+.like-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #999;
+}
+
+.like-btn:hover {
+  background: #FFF0F0;
+}
+
+.like-btn.liked {
+  color: #D32F2F;
+}
+
+.like-btn.liked:hover {
+  background: #FFE0E0;
+}
+
+.like-icon {
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+.like-count {
+  font-weight: 500;
+}
+
+.like-btn:active .like-icon {
+  transform: scale(1.3);
+}
+
+.readonly-field {
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 포스트 헤더 (제목 + 동아리 뱃지) */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.post-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0; /* 긴 제목 줄바꿈 허용 */
+}
+
+/* 동아리 뱃지 */
+.club-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 참여자 정보 (행사 전용) */
+.participant-info {
+  font-weight: 400;
+  color: #2196F3;
+}
+
+/* 통계 아이템 간격 조정 */
+.post-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ========================================
+   반응형
+======================================== */
+
+@media (max-width: 768px) {
+  .posts-hero {
+    padding: 40px 20px;
+  }
+  
+  .hero-title {
+    font-size: 20px;
+  }
+  
+  .hero-subtitle {
+    font-size: 32px;
+    margin-bottom: 32px;
+  }
+  
+  .hero-filter {
+    max-width: 100%;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+  }
+  
+  .filter-section {
+    padding: 16px 20px;
+  }
+  
+  .filter-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .type-tabs,
+  .sort-options {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .posts-section {
+    padding: 40px 20px;
+  }
+  
+  .post-card {
+    flex-direction: column;
+    padding: 16px;
+  }
+  
+  .post-image {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .post-divider {
+    display: none;
+  }
+  
+  .post-meta {
+    flex-wrap: wrap;
+  }
+  
+  .post-date {
+    margin-left: 0;
+    width: 100%;
+  }
+}
